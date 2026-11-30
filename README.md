@@ -4,7 +4,7 @@ Find the Dockerfile mistakes that make images slow, fat or insecure, before the 
 
 A Dockerfile is a build script with a memory: every `RUN` becomes a layer that ships forever, and the base image, the missing `-y` and the token in `ENV` all survive into production. This checks the things that are almost always wrong, in one command, with no Docker daemon and no dependencies.
 
-```console
+```
 $ dockerfile-lint examples/app.Dockerfile
 dockerfile-lint 0.1.0
 file   examples/app.Dockerfile
@@ -33,6 +33,10 @@ $ dockerfile-lint python.Dockerfile redis.Dockerfile postgres.Dockerfile
 ```
 
 Those three are base images: they deliberately run as root and drop privileges in their entrypoint. That is what the ignore comment below is for.
+
+![dockerfile-lint reporting ten findings in one Dockerfile](docs/terminal.png)
+
+The screenshot is a real run over `examples/app.Dockerfile` in this repo.
 
 ## Install
 
