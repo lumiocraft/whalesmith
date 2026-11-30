@@ -1,0 +1,17 @@
+{
+  "name": "dockerfile-lint",
+  "version": "0.1.0",
+  "description": "Lint Dockerfiles for the mistakes that make images slow, fat or insecure: unpinned bases, root user, apt cache left behind, secrets in ENV.",
+  "type": "module",
+  "bin": { "dockerfile-lint": "bin/dockerfile-lint.js" },
+  "main": "src/lint.js",
+  "files": ["bin", "src", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test test/parse.test.js test/rules.test.js test/cli.test.js" },
+  "engines": { "node": ">=18" },
+  "keywords": ["docker", "dockerfile", "lint", "ci", "devtools", "containers"],
+  "license": "MIT",
+  "author": "Lumio",
+  "repository": { "type": "git", "url": "git+https://github.com/botyoiu852/lumio-dockerfile-lint.git" },
+  "bugs": { "url": "https://github.com/botyoiu852/lumio-dockerfile-lint/issues" },
+  "homepage": "https://github.com/botyoiu852/lumio-dockerfile-lint#readme"
+}
