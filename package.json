@@ -11,7 +11,7 @@
   "keywords": ["docker", "dockerfile", "lint", "ci", "devtools", "containers"],
   "license": "MIT",
   "author": "Lumio",
-  "repository": { "type": "git", "url": "git+https://github.com/botyoiu852/lumio-dockerfile-lint.git" },
-  "bugs": { "url": "https://github.com/botyoiu852/lumio-dockerfile-lint/issues" },
-  "homepage": "https://github.com/botyoiu852/lumio-dockerfile-lint#readme"
+  "repository": { "type": "git", "url": "git+https://github.com/lumiocraft/lumio-dockerfile-lint.git" },
+  "bugs": { "url": "https://github.com/lumiocraft/lumio-dockerfile-lint/issues" },
+  "homepage": "https://github.com/lumiocraft/lumio-dockerfile-lint#readme"
 }
