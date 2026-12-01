@@ -17,4 +17,4 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
-      - run: node bin/dockerfile-lint.js examples/app.Dockerfile --fail-on error && echo "expected findings, exit 0 without --fail-on"
+      - run: node bin/drydock.js examples/app.Dockerfile --fail-on error && echo "expected findings, exit 0 without --fail-on"

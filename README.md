@@ -1,12 +1,12 @@
-# dockerfile-lint
+# drydock
 
 Find the Dockerfile mistakes that make images slow, fat or insecure, before the build does.
 
 A Dockerfile is a build script with a memory: every `RUN` becomes a layer that ships forever, and the base image, the missing `-y` and the token in `ENV` all survive into production. This checks the things that are almost always wrong, in one command, with no Docker daemon and no dependencies.
 
 ```
-$ dockerfile-lint examples/app.Dockerfile
-dockerfile-lint 0.1.0
+$ drydock examples/app.Dockerfile
+drydock 0.1.0
 file   examples/app.Dockerfile
 parsed 12 instructions · 1 stage
 
@@ -28,26 +28,26 @@ Found 2 errors, 7 warnings, 2 notes.
 Real Dockerfiles from the official images, which are careful and therefore quiet:
 
 ```console
-$ dockerfile-lint python.Dockerfile redis.Dockerfile postgres.Dockerfile
+$ drydock python.Dockerfile redis.Dockerfile postgres.Dockerfile
 ... 1 warning in python.Dockerfile (no-user), 1 warning and 1 note in redis.Dockerfile, 1 warning in postgres.Dockerfile
 ```
 
 Those three are base images: they deliberately run as root and drop privileges in their entrypoint. That is what the ignore comment below is for.
 
-![dockerfile-lint reporting ten findings in one Dockerfile](docs/terminal.png)
+![drydock reporting ten findings in one Dockerfile](docs/terminal.png)
 
 The screenshot is a real run over `examples/app.Dockerfile` in this repo.
 
 ## Install
 
 ```console
-$ npm install --global dockerfile-lint
+$ npm install --global drydock
 ```
 
 or without installing:
 
 ```console
-$ npx dockerfile-lint Dockerfile
+$ npx drydock Dockerfile
 ```
 
 Node 18 or newer. No dependencies, no Docker daemon.
@@ -55,7 +55,7 @@ Node 18 or newer. No dependencies, no Docker daemon.
 ## Usage
 
 ```console
-dockerfile-lint [Dockerfile ...] [--json] [--fail-on error|warning|note] [--ignore rules]
+drydock [Dockerfile ...] [--json] [--fail-on error|warning|note] [--ignore rules]
 ```
 
 | Flag | What it does |
@@ -64,7 +64,7 @@ dockerfile-lint [Dockerfile ...] [--json] [--fail-on error|warning|note] [--igno
 | `--fail-on` | Exit 1 when a finding at or above that severity exists, for CI. |
 | `--ignore` | Comma separated rule names to skip, e.g. `--ignore no-user,cd-in-run`. |
 
-With no arguments it lints `./Dockerfile`, or stdin when that file does not exist, so `cat Dockerfile | dockerfile-lint` works. Given a directory it lints `Dockerfile`, `Dockerfile.*` and `*.Dockerfile` inside it.
+With no arguments it lints `./Dockerfile`, or stdin when that file does not exist, so `cat Dockerfile | drydock` works. Given a directory it lints `Dockerfile`, `Dockerfile.*` and `*.Dockerfile` inside it.
 
 Exit codes: `0` clean or below the threshold, `1` findings at or above `--fail-on`, `2` a file could not be read.
 
@@ -74,7 +74,7 @@ Put a comment on the line above the instruction:
 
 ```dockerfile
 FROM python:3.12-slim
-# dockerfile-lint:ignore no-user
+# drydock:ignore no-user
 CMD ["python", "-m", "http.server"]
 ```
 
@@ -106,7 +106,7 @@ The comment also silences stage-level findings for the stage it sits in, which i
 
 ```yaml
 - name: Lint the Dockerfile
-  run: npx dockerfile-lint --fail-on error
+  run: npx drydock --fail-on error
 ```
 
 `--fail-on error` catches the two mistakes that break a build or leak a secret and leaves the style notes for review.
@@ -116,7 +116,7 @@ The comment also silences stage-level findings for the stage it sits in, which i
 - It reads the file, it does not build it. Nothing is resolved, no image is pulled, no instruction is executed.
 - The parser handles comments, line continuations and multi-stage files. Heredocs (`RUN <<EOF`) are read as ordinary lines.
 - Rules are pattern based on purpose. `secret-in-build-arg` matches names, not values, so it can be wrong in both directions; it is a prompt to look, not a proof.
-- `no-user` does not know that a base image drops privileges in its entrypoint. That is what `# dockerfile-lint:ignore no-user` is for.
+- `no-user` does not know that a base image drops privileges in its entrypoint. That is what `# drydock:ignore no-user` is for.
 
 ## Tests
 

@@ -32,7 +32,7 @@ export function parseDockerfile(text) {
   for (let index = 0; index < lines.length; index += 1) {
     const line = lines[index];
     const trimmed = line.trim();
-    const directive = trimmed.match(/^#\s*dockerfile-lint:ignore\s+(.+)$/i);
+    const directive = trimmed.match(/^#\s*drydock:ignore\s+(.+)$/i);
     if (directive) {
       pending = directive[1]
         .split(/[,\s]+/)

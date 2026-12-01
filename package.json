@@ -1,9 +1,9 @@
 {
-  "name": "dockerfile-lint",
+  "name": "drydock",
   "version": "0.1.0",
   "description": "Lint Dockerfiles for the mistakes that make images slow, fat or insecure: unpinned bases, root user, apt cache left behind, secrets in ENV.",
   "type": "module",
-  "bin": { "dockerfile-lint": "bin/dockerfile-lint.js" },
+  "bin": { "drydock": "bin/drydock.js" },
   "main": "src/lint.js",
   "files": ["bin", "src", "README.md", "LICENSE"],
   "scripts": { "test": "node --test test/parse.test.js test/rules.test.js test/cli.test.js" },
@@ -11,7 +11,7 @@
   "keywords": ["docker", "dockerfile", "lint", "ci", "devtools", "containers"],
   "license": "MIT",
   "author": "Lumio",
-  "repository": { "type": "git", "url": "git+https://github.com/lumiocraft/lumio-dockerfile-lint.git" },
-  "bugs": { "url": "https://github.com/lumiocraft/lumio-dockerfile-lint/issues" },
-  "homepage": "https://github.com/lumiocraft/lumio-dockerfile-lint#readme"
+  "repository": { "type": "git", "url": "git+https://github.com/lumiocraft/lumio-drydock.git" },
+  "bugs": { "url": "https://github.com/lumiocraft/lumio-drydock/issues" },
+  "homepage": "https://github.com/lumiocraft/lumio-drydock#readme"
 }
