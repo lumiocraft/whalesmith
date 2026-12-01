@@ -9,7 +9,7 @@ import { promisify } from "node:util";
 
 const execFileAsync = promisify(execFile);
 const here = path.dirname(fileURLToPath(import.meta.url));
-const binary = path.join(here, "..", "bin", "drydock.js");
+const binary = path.join(here, "..", "bin", "whalesmith.js");
 
 async function run(args, cwd) {
   try {

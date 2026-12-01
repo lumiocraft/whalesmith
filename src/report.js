@@ -1,6 +1,6 @@
 export function renderReport(result, file) {
   const lines = [];
-  lines.push("drydock 0.1.0");
+  lines.push("whalesmith 0.1.0");
   lines.push(`file   ${file}`);
   const stageWord = result.stages === 1 ? "stage" : "stages";
   lines.push(`parsed ${result.instructions} instructions · ${result.stages} ${stageWord}`);

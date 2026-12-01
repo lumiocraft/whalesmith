@@ -14,7 +14,7 @@ export function lint(text, options = {}) {
   const ignored = new Set(options.ignore || []);
   const instructions = parseDockerfile(text);
   const stages = parseStages(instructions);
-  // A "# drydock:ignore rule" comment silences that rule on the next
+  // A "# whalesmith:ignore rule" comment silences that rule on the next
   // instruction, and every finding carries the line of its instruction.
   const ignoredByLine = new Map();
   for (const item of instructions) {

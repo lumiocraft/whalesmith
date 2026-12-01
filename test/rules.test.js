@@ -93,12 +93,12 @@ test("structure rules: no FROM, no CMD, duplicates, sudo, cd, MAINTAINER", () =>
 
 test("an ignore comment silences one rule on the next instruction", () => {
   const text = `FROM debian:12
-# drydock:ignore no-user
+# whalesmith:ignore no-user
 CMD ["bash"]
 `;
   assert.deepEqual(rulesOf(text), []);
   const partial = `FROM debian:12
-# drydock:ignore apt-no-yes
+# whalesmith:ignore apt-no-yes
 RUN apt-get install curl
 USER a
 CMD ["bash"]

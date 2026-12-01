@@ -5,12 +5,12 @@ import path from "node:path";
 import { lint } from "../src/lint.js";
 import { renderReport } from "../src/report.js";
 
-const USAGE = `drydock [files...] [options]
+const USAGE = `whalesmith [files...] [options]
 
 Lint Dockerfiles for the mistakes that make images slow, fat or insecure.
 
 Usage
-  drydock [Dockerfile ...] [--json] [--fail-on error|warning|note]
+  whalesmith [Dockerfile ...] [--json] [--fail-on error|warning|note]
 
 Options
   --json                 print the findings as JSON
@@ -23,7 +23,7 @@ With no files it reads a file named Dockerfile in the current directory, and
 if that is missing, stdin. Directories are searched for Dockerfile and
 *.Dockerfile files.
 
-Silencing one finding: put "# drydock:ignore <rule>" on the line
+Silencing one finding: put "# whalesmith:ignore <rule>" on the line
 above the instruction it applies to.
 
 Rules
@@ -76,7 +76,7 @@ let options;
 try {
   options = parseArgs(process.argv.slice(2));
 } catch (error) {
-  process.stderr.write(`drydock: ${error.message}\n\n${USAGE}`);
+  process.stderr.write(`whalesmith: ${error.message}\n\n${USAGE}`);
   process.exit(2);
 }
 
@@ -89,7 +89,7 @@ if (options.version) {
   process.exit(0);
 }
 if (options.failOn && !["error", "warning", "note"].includes(options.failOn)) {
-  process.stderr.write("drydock: --fail-on takes error, warning or note\n");
+  process.stderr.write("whalesmith: --fail-on takes error, warning or note\n");
   process.exit(2);
 }
 
@@ -99,11 +99,11 @@ if (options.files.length) {
   try {
     files = options.files.flatMap(expand);
   } catch (error) {
-    process.stderr.write(`drydock: ${error.message}\n`);
+    process.stderr.write(`whalesmith: ${error.message}\n`);
     process.exit(2);
   }
   if (!files.length) {
-    process.stderr.write("drydock: no Dockerfile found in the given directories\n");
+    process.stderr.write("whalesmith: no Dockerfile found in the given directories\n");
     process.exit(2);
   }
 } else if (fs.existsSync("Dockerfile")) {
@@ -120,7 +120,7 @@ const sources = fromStdin ? [{ name: "(stdin)", text: fs.readFileSync(0, "utf8")
   try {
     return { name: file, text: fs.readFileSync(file, "utf8") };
   } catch (error) {
-    process.stderr.write(`drydock: cannot read ${file}: ${error.message}\n`);
+    process.stderr.write(`whalesmith: cannot read ${file}: ${error.message}\n`);
     process.exit(2);
   }
 });
