@@ -17,4 +17,4 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
-      - run: node bin/whalesmith.js examples/app.Dockerfile --fail-on error && echo "expected findings, exit 0 without --fail-on"
+      - run: node bin/whalesmith.js examples/app.Dockerfile && echo "expected findings, exit 0 without --fail-on"
