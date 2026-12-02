@@ -129,3 +129,7 @@ $ npm test
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
