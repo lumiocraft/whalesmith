@@ -41,13 +41,13 @@ The screenshot is a real run over `examples/app.Dockerfile` in this repo.
 ## Install
 
 ```console
-$ npm install --global whalesmith
+$ npm install --global github:lumiocraft/whalesmith
 ```
 
 or without installing:
 
 ```console
-$ npx whalesmith Dockerfile
+$ npx github:lumiocraft/whalesmith Dockerfile
 ```
 
 Node 18 or newer. No dependencies, no Docker daemon.
@@ -106,7 +106,7 @@ The comment also silences stage-level findings for the stage it sits in, which i
 
 ```yaml
 - name: Lint the Dockerfile
-  run: npx whalesmith --fail-on error
+  run: npx github:lumiocraft/whalesmith --fail-on error
 ```
 
 `--fail-on error` catches the two mistakes that break a build or leak a secret and leaves the style notes for review.
