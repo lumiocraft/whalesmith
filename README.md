@@ -29,12 +29,12 @@ Real Dockerfiles from the official images, which are careful and therefore quiet
 
 ```console
 $ whalesmith python.Dockerfile redis.Dockerfile postgres.Dockerfile
-... 1 warning in python.Dockerfile (no-user), 1 warning and 1 note in redis.Dockerfile, 1 warning in postgres.Dockerfile
+python.Dockerfile: 1 warning (no-user). redis.Dockerfile: 1 warning (no-user). postgres.Dockerfile: 2 warnings (no-user, no-cmd).
 ```
 
 Those three are base images: they deliberately run as root and drop privileges in their entrypoint. That is what the ignore comment below is for.
 
-![whalesmith reporting ten findings in one Dockerfile](docs/terminal.png)
+![whalesmith reporting eleven findings in one Dockerfile](docs/terminal.png)
 
 The screenshot is a real run over `examples/app.Dockerfile` in this repo.
 
