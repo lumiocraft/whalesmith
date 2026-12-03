@@ -10,7 +10,7 @@
   "engines": { "node": ">=18" },
   "keywords": ["docker", "dockerfile", "lint", "ci", "devtools", "containers"],
   "license": "MIT",
-  "author": "Lumio",
+  "author": "Lumiocraft",
   "repository": { "type": "git", "url": "git+https://github.com/lumiocraft/whalesmith.git" },
   "bugs": { "url": "https://github.com/lumiocraft/whalesmith/issues" },
   "homepage": "https://github.com/lumiocraft/whalesmith#readme"
