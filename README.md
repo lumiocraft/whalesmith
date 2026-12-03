@@ -38,6 +38,22 @@ Those three are base images: they deliberately run as root and drop privileges i
 
 The screenshot is a real run over `examples/app.Dockerfile` in this repo.
 
+## Start here
+
+1. Install it:
+
+   ```sh
+   npm install --global github:lumiocraft/whalesmith
+   ```
+
+2. Check a Dockerfile:
+
+   ```sh
+   whalesmith Dockerfile
+   ```
+
+3. It prints one line per finding with the fix. No Docker daemon needed, and nothing is changed on disk.
+
 ## Install
 
 ```console
